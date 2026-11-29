@@ -23,13 +23,17 @@ journalctl -u medscreen-api -n 100 --no-pager
 
 ## DNS و HTTPS
 
-تا پیش از انتقال DNS، رکوردهای `crcscreening.ir` و `www.crcscreening.ir` به IP هاست قبلی اشاره می‌کنند. هر دو رکورد A باید به `5.102.37.34` تغییر کنند. پس از مشاهده IP جدید در DNS، گواهی با این دستور صادر می‌شود:
+در ۲۹ نوامبر ۲۰۲۶ کارگزارهای دامنه به Cloudflare منتقل شدند و رکورد اصلی دامنه به `5.102.37.34` و `www` به دامنه اصلی اشاره می‌کند. گواهی Let’s Encrypt برای هر دو نام نصب شده، HTTP به HTTPS هدایت می‌شود و تمدید خودکار Certbot فعال است. گواهی فعلی تا ۲۷ فوریه ۲۰۲۷ اعتبار دارد و آزمون شبیه‌سازی تمدید با موفقیت انجام شده است.
+
+برای بررسی عمومی:
 
 ```bash
-certbot --nginx -d crcscreening.ir -d www.crcscreening.ir
+curl -I https://crcscreening.ir/
+curl https://crcscreening.ir/api/v1/health/ready
+certbot renew --dry-run --no-random-sleep-on-renew
 ```
 
-پیش از صدور گواهی، سایت با Host header روی خود VPS آزمایش شده است. حساب‌ها فقط پس از فعال‌شدن HTTPS استفاده شوند، چون کوکی نشست در محیط تولید Secure است.
+در Cloudflare حالت TLS باید `Full (strict)` باشد. فقط رکوردهای وب دامنه اصلی و `www` می‌توانند Proxied (ابر نارنجی) باشند؛ رکوردهای ایمیل و سرویس‌های قدیمی مانند `mail`، `MX`، `ftp` و `webmail` باید DNS only بمانند. کوکی نشست در محیط تولید `Secure` است و ورود باید فقط از HTTPS انجام شود.
 
 ## بکاپ و بازیابی
 
