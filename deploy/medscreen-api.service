@@ -1,0 +1,22 @@
+[Unit]
+Description=MedScreen API
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=medscreen
+Group=medscreen
+WorkingDirectory=/var/www/medscreen/current/backend
+EnvironmentFile=/etc/medscreen/medscreen.env
+ExecStart=/usr/bin/node src/server.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/backups/medscreen /var/www/medscreen-backups
+
+[Install]
+WantedBy=multi-user.target

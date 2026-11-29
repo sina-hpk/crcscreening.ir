@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Use previous favicon: photos/logo_light.png for browser tab -->
+    <link rel="icon" href="%PUBLIC_URL%/photos/logo_light.png" type="image/png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1a2e" />
+    <meta name="description" content="سیستم غربالگری جامع سرطان روده بزرگ" />
+    <title>غربالگری سرطان روده بزرگ</title>
+    <link rel="preload" as="image" href="%PUBLIC_URL%/photos/home.png" />
+    <style>
+      @font-face {
+        font-family: 'IRANSans';
+        src: url('./fonts/IRANSansWeb(FaNum).woff2') format('woff2');
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+      
+      * {
+        font-family: 'IRANSans', Arial, sans-serif;
+      }
+    </style>
+    <script>
+      // اعمال پیش‌فرض «تیره خاکستری» پیش از بارگذاری اپ برای حذف فلیکر
+      (function(){
+        try {
+          var saved = localStorage.getItem('theme');
+          var root = document.documentElement;
+          if (saved === 'brand') {
+            delete root.dataset.theme;
+          } else if (saved === 'dark-gray' || saved === 'light-med') {
+            root.dataset.theme = saved;
+          } else {
+            root.dataset.theme = 'dark-gray';
+          }
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark-gray';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>برای استفاده از این سایت نیاز به فعال بودن جاوا اسکریپت دارید.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
