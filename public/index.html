@@ -28,6 +28,11 @@
         try {
           var saved = localStorage.getItem('theme');
           var root = document.documentElement;
+          var language = localStorage.getItem('medscreen-language');
+          if (['fa', 'en', 'ar'].includes(language)) {
+            root.lang = language;
+            root.dir = language === 'en' ? 'ltr' : 'rtl';
+          }
           if (saved === 'brand') {
             delete root.dataset.theme;
           } else if (saved === 'dark-gray' || saved === 'light-med') {

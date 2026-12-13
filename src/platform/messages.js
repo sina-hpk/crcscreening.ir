@@ -1,4 +1,7 @@
 const entries = {
+ siteMenu:['منوی سایت','Site menu','قائمة الموقع'],
+ languagePicker:['زبان','Language','اللغة'],
+ themeSwitch:['حالت تاریک','Dark mode','الوضع الداكن'],
  questionType:['نوع پاسخ','Answer type','نوع الإجابة'],singleChoice:['تک‌انتخابی','Single choice','اختيار واحد'],multipleChoice:['چندانتخابی','Multiple choices','اختيارات متعددة'],numberAnswer:['عدد','Number','رقم'],
  addResult:['افزودن نتیجه','Add result','إضافة نتيجة'],
  rules:['قواعد نتیجه‌گیری','Result rules','قواعد النتائج'],navigation:['نمایش منوها','Menu visibility','ظهور القوائم'],

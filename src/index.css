@@ -45,7 +45,7 @@ body {
   background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
   color: var(--secondary-text);
   min-height: 100vh;
-  direction: rtl;
+  direction: inherit;
   line-height: 1.6;
 }
 
