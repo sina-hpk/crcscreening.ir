@@ -40,6 +40,18 @@ function Shell(){
  useEffect(()=>{document.body.classList.toggle('p-dark',dark);localStorage.setItem('medscreen-theme',dark?'dark':'light');},[dark]);
  useEffect(()=>{api('/events',{event:'page',page:location.pathname,language:lang}).catch(()=>{});const heartbeat=setInterval(()=>api('/events',{event:'heartbeat',page:location.pathname,language:lang}).catch(()=>{}),30000);return()=>{clearInterval(heartbeat);};},[api,location.pathname,lang]);
  const menu=useRef(null);
+ const [mobile,setMobile]=useState(()=>window.matchMedia('(max-width: 767px)').matches);
+ useEffect(()=>{
+  const query=window.matchMedia('(max-width: 767px)');
+  const sync=()=>{menu.current?.close();setMobile(query.matches);};
+  query.addEventListener('change',sync);
+  sync();
+  return ()=>query.removeEventListener('change',sync);
+ },[]);
+ const navigation=<>
+    {session.canPreviewRole&&<Label text={t('preview')+' · '+t('role')}><select value={session.rolePreview||'owner'} onChange={async e=>{try{await api('/role-preview',{role:e.target.value});await app.refreshSession();navigate('/');}catch{window.alert(t('error'));}}}>{['owner','manager','exporter','user'].map(r=><option key={r} value={r}>{t(r)}</option>)}</select></Label>}
+  <nav className="p-nav">{visible('home')&&<Link to="/">{t('home')}</Link>}{visible('warningTest')&&<Link to="/screening?new=1&symptoms=1">{t('warningTest')}</Link>}{config.pages.filter(p=>p.enabled&&p.id!=='home'&&visible(p.id)).map(p=><Link key={p.id} to={'/page/'+p.id}>{localize(p.title,lang)}</Link>)}{(visible('privacy')&&<Link to="/privacy">{t('privacy')}</Link>)}{session.user?<>{(visible('dashboard')&&<Link to="/dashboard">{t('dashboard')}</Link>)}{session.permissions.content&&visible('admin')&&<Link to="/admin">{t('admin')}</Link>}{session.permissions.export&&visible('export')&&<Link to="/exports">{t('export')}</Link>}<button onClick={async()=>{await api('/logout',{});await app.refreshSession();navigate('/');}}>{t('logout')}</button></>:(visible('login')&&<Link to="/login">{t('login')}</Link>)}</nav>
+ </>;
  const names={fa:'فارسی',ar:'العربية',en:'English'};
  useEffect(()=>{menu.current?.close();},[location]);
  return <div className="platform" onClick={e=>{const target=e.target.closest('button,a');if(target)api('/events',{event:'click',page:location.pathname,language:lang,question:target.textContent.slice(0,60)}).catch(()=>{});}}>
@@ -48,15 +60,15 @@ function Shell(){
     {config.languages.map(l=><option lang={l} dir="auto" key={l} value={l}>{names[l]}</option>)}
    </select>
    <button aria-label={t('themeSwitch')} aria-pressed={dark} onClick={()=>setDark(!dark)}>{dark?'☀':'☾'}</button>
-   <button aria-label={t('siteMenu')} aria-haspopup="dialog" aria-controls="site-menu" onClick={()=>menu.current.showModal()}>
+   {mobile&&<button aria-label={t('siteMenu')} aria-haspopup="dialog" aria-controls="site-menu" onClick={()=>menu.current.showModal()}>
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
-   </button>
+   </button>}
   </div></header>
+  {!mobile&&<div className="desktop-menu">{navigation}</div>}
   <dialog id="site-menu" ref={menu} aria-labelledby="menu-label" onClick={event=>{if(event.target===event.currentTarget||event.target.closest('a'))menu.current.close();}}>
    <div className="menu-body">
     <div className="menu-heading"><strong id="menu-label">{t('siteMenu')}</strong><button className="secondary" aria-label={t('close')} onClick={()=>menu.current.close()}>×</button></div>
-    {session.canPreviewRole&&<Label text={t('preview')+' · '+t('role')}><select value={session.rolePreview||'owner'} onChange={async e=>{try{await api('/role-preview',{role:e.target.value});await app.refreshSession();navigate('/');}catch{window.alert(t('error'));}}}>{['owner','manager','exporter','user'].map(r=><option key={r} value={r}>{t(r)}</option>)}</select></Label>}
-  <nav className="p-nav">{visible('home')&&<Link to="/">{t('home')}</Link>}{visible('warningTest')&&<Link to="/screening?new=1&symptoms=1">{t('warningTest')}</Link>}{config.pages.filter(p=>p.enabled&&p.id!=='home'&&visible(p.id)).map(p=><Link key={p.id} to={'/page/'+p.id}>{localize(p.title,lang)}</Link>)}{(visible('privacy')&&<Link to="/privacy">{t('privacy')}</Link>)}{session.user?<>{(visible('dashboard')&&<Link to="/dashboard">{t('dashboard')}</Link>)}{session.permissions.content&&visible('admin')&&<Link to="/admin">{t('admin')}</Link>}{session.permissions.export&&visible('export')&&<Link to="/exports">{t('export')}</Link>}<button onClick={async()=>{await api('/logout',{});await app.refreshSession();navigate('/');}}>{t('logout')}</button></>:(visible('login')&&<Link to="/login">{t('login')}</Link>)}</nav>
+    {mobile&&navigation}
    </div>
   </dialog>
   {app.newVersion&&<div className="p-notice">{t('updated')} <button onClick={app.reload}>{t('refresh')}</button></div>}

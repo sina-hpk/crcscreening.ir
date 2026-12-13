@@ -10,6 +10,11 @@
 .platform :is(img,button,pre){max-width:100%}
 .platform pre{white-space:pre-wrap}
 .platform :is(input[dir=ltr],.p-code){text-align:left}
+.desktop-menu{background:var(--p-card);border-bottom:1px solid var(--p-line)}
+.desktop-menu .p-nav{gap:4px 12px;padding-block:6px;flex-wrap:wrap}
+.desktop-menu .p-nav a{color:var(--p-text);font-size:15px;white-space:normal;padding:8px 10px;border-radius:8px;max-width:100%}
+.desktop-menu .p-nav a:is(:hover,:focus-visible){background:var(--p-bg)}
+.desktop-menu .p-field{display:flex;align-items:center;flex-direction:row;margin:0;padding:8px max(20px,calc((100vw - 1160px)/2))}
 .p-controls{align-items:center}
 .p-controls button,.menu-heading button{display:grid;place-items:center;width:44px;padding:0;font-size:22px}
 .p-controls button[aria-pressed]{background:var(--p-bg);color:var(--p-text)}
